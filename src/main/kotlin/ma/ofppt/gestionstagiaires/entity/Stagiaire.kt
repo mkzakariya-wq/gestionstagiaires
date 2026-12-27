@@ -2,6 +2,7 @@ package ma.ofppt.gestionstagiaires.entity
 
 import jakarta.persistence.*
 import com.fasterxml.jackson.annotation.JsonIgnore
+import java.time.LocalDate
 
 @Entity
 class Stagiaire(
@@ -13,7 +14,7 @@ class Stagiaire(
     var prenom: String = "",
     var email: String = "",
     var telephone: String = "",
-    var dateNaissance: String = "",
+    var dateNaissance: LocalDate,
 
     @ManyToOne
     @JoinColumn(name = "groupe_id")

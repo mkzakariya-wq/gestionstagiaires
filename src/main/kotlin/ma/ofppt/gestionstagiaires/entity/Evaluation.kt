@@ -10,7 +10,7 @@ class Evaluation(
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     var id: Long? = null,
     var type: String = "",
-    var date: LocalDate = LocalDate.now(),
+    var date: LocalDate ,
 
     @ManyToOne
     @JoinColumn(name = "module_id")
