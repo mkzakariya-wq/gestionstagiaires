@@ -12,11 +12,9 @@ class Note(
 
     @ManyToOne
     @JoinColumn(name = "stagiaire_id")
-    @JsonIgnore
     var stagiaire: Stagiaire? = null,
 
     @ManyToOne
     @JoinColumn(name = "evaluation_id")
-    @JsonIgnore
     var evaluation: Evaluation? = null
 )

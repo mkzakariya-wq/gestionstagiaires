@@ -36,11 +36,7 @@ class StagiaireController(
     }
 
     @PutMapping("/{id}")
-    fun modifier(
-        @PathVariable id: Long,
-        @RequestBody stagiaire: Stagiaire
-    ): ResponseEntity<Stagiaire> {
-
+    fun modifier( @PathVariable id: Long, @RequestBody stagiaire: Stagiaire ): ResponseEntity<Stagiaire> {
         val stagiaireModifie = stagiaireService.modifier(id, stagiaire)
 
         return if (stagiaireModifie != null) {
@@ -54,8 +50,7 @@ class StagiaireController(
     fun supprimer(@PathVariable id: Long): ResponseEntity<Void> {
         val stagiaire = stagiaireService.chercherParId(id)
 
-        return if (stagiaire != null) {
-            stagiaireService.supprimer(id)
+        return if (stagiaire != null) { stagiaireService.supprimer(id)
             ResponseEntity.noContent().build()
         } else {
             ResponseEntity.notFound().build()

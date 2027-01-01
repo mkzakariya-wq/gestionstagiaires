@@ -14,9 +14,9 @@ class Evaluation(
 
     @ManyToOne
     @JoinColumn(name = "module_id")
-    @JsonIgnore
     var module: Module? = null,
 
     @OneToMany(mappedBy = "evaluation")
+    @JsonIgnore
     var notes: MutableList<Note> = mutableListOf()
 )

@@ -5,7 +5,6 @@ import ma.ofppt.gestionstagiaires.entity.Note
 import org.springframework.data.jpa.repository.JpaRepository
 
 interface NoteRepository : JpaRepository<Note, Long> {
-
     fun existsByStagiaire_IdAndEvaluation_Id(
         stagiaireId: Long,
         evaluationId: Long

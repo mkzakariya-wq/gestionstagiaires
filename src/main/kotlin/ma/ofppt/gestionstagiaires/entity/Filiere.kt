@@ -13,7 +13,9 @@ class Filiere(
     var description: String = "",
 
     @OneToMany(mappedBy = "filiere")
+    @JsonIgnore
     var groupes: MutableList<Groupe> = mutableListOf(),
     @OneToMany(mappedBy = "filiere")
+    @JsonIgnore
     var modules: MutableList<Module> = mutableListOf()
 )

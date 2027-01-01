@@ -14,9 +14,9 @@ class Groupe(
 
     @ManyToOne
     @JoinColumn(name = "filiere_id")
-    @JsonIgnore
     var filiere: Filiere? = null,
 
     @OneToMany(mappedBy = "groupe")
+    @JsonIgnore
     var stagiaires: MutableList<Stagiaire> = mutableListOf()
 )

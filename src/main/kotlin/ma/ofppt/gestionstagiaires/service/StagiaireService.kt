@@ -49,9 +49,13 @@ class StagiaireService(
 
         val groupeId = stagiaire.groupe?.id
 
-        require(groupeId != null && groupeRepository.existsById(groupeId)) {
+        val groupe = groupeRepository.findById(groupeId ?: 0L).orElse(null)
+
+        require(groupe != null) {
             "Le groupe n'existe pas"
         }
+
+        stagiaire.groupe = groupe
 
         return stagiaireRepository.save(stagiaire)
     }

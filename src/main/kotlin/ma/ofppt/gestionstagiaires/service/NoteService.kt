@@ -26,39 +26,35 @@ class NoteService(
     }
 
     private fun validerEtPreparer(
-        nouvelleNote: Note,
+        valeur: Double,
+        stagiaireId: Long,
+        evaluationId: Long,
         noteId: Long? = null
     ): Note {
 
-        // Verifier la valeur
-        require(nouvelleNote.valeur.isFinite()) {
+        // Vérifier la valeur
+        require(valeur.isFinite()) {
             "La valeur doit être un nombre valide."
         }
 
-        require(nouvelleNote.valeur >= 0.0) {
+        require(valeur >= 0.0) {
             "La note ne peut pas être négative."
         }
 
-        val valeur = BigDecimal.valueOf(nouvelleNote.valeur)
+        val valeurDecimal = BigDecimal.valueOf(valeur)
             .stripTrailingZeros()
 
-        require(valeur.scale() <= 2) {
+        require(valeurDecimal.scale() <= 2) {
             "La note accepte au maximum deux chiffres après la virgule."
         }
 
-        // Verifier Stagiaire
-        val stagiaireId = nouvelleNote.stagiaire?.id
-            ?: throw IllegalArgumentException("Stagiaire obligatoire.")
-
+        // Vérifier Stagiaire
         val stagiaire = stagiaireRepository.findById(stagiaireId)
             .orElseThrow {
                 IllegalArgumentException("Stagiaire introuvable.")
             }
 
-        // Verifier Evaluation
-        val evaluationId = nouvelleNote.evaluation?.id
-            ?: throw IllegalArgumentException("Evaluation obligatoire.")
-
+        // Vérifier Evaluation
         val evaluation = evaluationRepository.findById(evaluationId)
             .orElseThrow {
                 IllegalArgumentException("Evaluation introuvable.")
@@ -73,7 +69,7 @@ class NoteService(
             )
         }
 
-        require(nouvelleNote.valeur <= maximum) {
+        require(valeur <= maximum) {
             "La note ne peut pas dépasser $maximum."
         }
 
@@ -110,24 +106,46 @@ class NoteService(
             "Ce stagiaire possède déjà une note pour cette évaluation."
         }
 
-        nouvelleNote.stagiaire = stagiaire
-        nouvelleNote.evaluation = evaluation
-
-        return nouvelleNote
+        // Préparer la Note
+        return Note(
+            valeur = valeur,
+            stagiaire = stagiaire,
+            evaluation = evaluation
+        )
     }
 
-    fun creer(note: Note): Note {
-        validerEtPreparer(note)
-        return noteRepository.save(note)
+    fun creer(
+        valeur: Double,
+        stagiaireId: Long,
+        evaluationId: Long
+    ): Note {
+
+        val nouvelleNote = validerEtPreparer(
+            valeur,
+            stagiaireId,
+            evaluationId
+        )
+
+        return noteRepository.save(nouvelleNote)
     }
 
-    fun modifier(id: Long, nouvelleNote: Note): Note? {
+    fun modifier(
+        id: Long,
+        valeur: Double,
+        stagiaireId: Long,
+        evaluationId: Long
+    ): Note? {
 
         val noteExistante = chercherParId(id)
 
         if (noteExistante != null) {
 
-            validerEtPreparer(nouvelleNote, id)
+            val nouvelleNote = validerEtPreparer(
+                valeur,
+                stagiaireId,
+                evaluationId,
+                id
+            )
 
             noteExistante.valeur = nouvelleNote.valeur
             noteExistante.stagiaire = nouvelleNote.stagiaire

@@ -36,12 +36,9 @@ class FiliereController(
     }
 
     @PutMapping("/{id}")
-    fun modifier(
-        @PathVariable id: Long,
-        @RequestBody filiere: Filiere
+    fun modifier( @PathVariable id: Long, @RequestBody filiere: Filiere
     ): ResponseEntity<Filiere> {
         val filiereModifiee = filiereService.modifier(id, filiere)
-
         return if (filiereModifiee != null) {
             ResponseEntity.ok(filiereModifiee)
         } else {
@@ -53,8 +50,7 @@ class FiliereController(
     fun supprimer(@PathVariable id: Long): ResponseEntity<Void> {
         val filiere = filiereService.chercherParId(id)
 
-        return if (filiere != null) {
-            filiereService.supprimer(id)
+        return if (filiere != null) { filiereService.supprimer(id)
             ResponseEntity.noContent().build()
         } else {
             ResponseEntity.notFound().build()

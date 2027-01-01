@@ -36,10 +36,7 @@ class GroupeController(
     }
 
     @PutMapping("/{id}")
-    fun modifier(
-        @PathVariable id: Long,
-        @RequestBody groupe: Groupe
-    ): ResponseEntity<Groupe> {
+    fun modifier( @PathVariable id: Long, @RequestBody groupe: Groupe ): ResponseEntity<Groupe> {
 
         val groupeModifie = groupeService.modifier(id, groupe)
 
